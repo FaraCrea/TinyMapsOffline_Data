@@ -1,5 +1,5 @@
 KEBIJAKAN PRIVASI TINYMAPS OFFLINE
-Berlaku untuk versi 0.12 dan sesudahnya. Pembuat: Fara Creative.
+Berlaku untuk versi 0.12 dan sesudahnya. Pembuat: Fara Creative. Diperbarui: 19 Desember 2026.
 
 Ringkas: TinyMaps bekerja tanpa akun dan tanpa iklan. Peta, rute, pencarian offline, catatan
 perjalanan, bookmark, dan pengaturan disimpan hanya di perangkatmu (memori internal atau flashdisk).
@@ -31,6 +31,17 @@ DATA YANG DIKIRIM, HANYA SAAT KAMU MEMAKAI FITURNYA
    aplikasi, perangkat menghubungi server unduhan Mapsforge, brouter.de, dan GitHub. Yang mereka
    terima hanya permintaan file biasa beserta alamat IP.
 
+IZIN YANG DIMINTA DAN UNTUK APA
+- Lokasi (tepat dan perkiraan): menampilkan posisimu di peta dan memandu rute. Dipakai di perangkat,
+  tidak dikirim ke Fara Creative. Hanya posisi perkiraan (dibulatkan) yang dikirim, dan hanya saat
+  kamu membuka cuaca.
+- Internet dan status jaringan: unduh peta dan data, cek pembaruan, dan fitur nomor 1 sampai 4 di atas.
+- Notifikasi dan layanan latar: menampilkan kemajuan unduhan besar agar tidak terhenti saat aplikasi
+  diminimalkan.
+- Pasang aplikasi (hanya versi head unit): memasang pembaruan TinyMaps yang kamu setujui sendiri.
+- Penyimpanan atau folder yang kamu pilih: membaca file peta di flashdisk dan menyimpan unduhan.
+- Menjaga layar menyala: agar layar tidak mati saat navigasi (bisa dimatikan di Pengaturan).
+
 YANG TIDAK DILAKUKAN
 - Tidak ada iklan, analitik, atau pelacak pihak ketiga.
 - Tidak menjual atau membagikan data pribadi.
@@ -39,7 +50,8 @@ YANG TIDAK DILAKUKAN
 MENGHAPUS DATA
 Semua data di perangkat bisa dihapus dari Pengaturan (tempat dari internet, riwayat cari,
 perjalanan, cache) atau dengan mencopot aplikasi. Untuk menghapus tempat yang pernah kamu unggah,
-hubungi Fara Creative.
+hubungi Fara Creative di cs.faracreative@gmail.com.
 
 KONTAK
-Fara Creative, lewat halaman Issues repo FaraCrea/TinyMapsOffline_Data di GitHub.
+Fara Creative: cs.faracreative@gmail.com (pertanyaan privasi, permintaan hapus data, dan bantuan).
+Atau lewat halaman Issues repo FaraCrea/TinyMapsOffline_Data di GitHub.
