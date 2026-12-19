@@ -26,7 +26,9 @@ area["ISO3166-1"="ID"][admin_level=2]->.id;
 way["highway"="motorway"](area.id);
 out tags geom;"""
 data = None
-for url in ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]:
+# Several public Overpass servers: one is often busy or unreachable from GitHub runners.
+for url in ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
+            "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]:
     for attempt in range(3):
         try:
             req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": q}).encode(),
