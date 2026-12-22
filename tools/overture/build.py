@@ -47,7 +47,8 @@ RULES = [  # (words in the Overture category, Indonesian name, icon group); firs
     (("pharmacy", "drugstore"), "Apotek", PHARMACY),
     (("atm",), "ATM", BANK),
     (("bank", "credit_union"), "Bank", BANK),
-    (("parking",), "Parkir", PARKING),
+    (("parking", "car_park"), "Parkir", PARKING),
+    (("car_wash",), "Cuci mobil/motor", REPAIR),
     (("motorcycle_repair", "motorcycle_dealer", "motorcycle"), "Bengkel/dealer motor", REPAIR),
     (("auto", "car_repair", "car_dealer", "tire", "tires", "automotive", "vehicle", "car"), "Bengkel/dealer mobil", REPAIR),
     (("coffee", "cafe"), "Kafe", FOOD),
@@ -62,6 +63,27 @@ RULES = [  # (words in the Overture category, Indonesian name, icon group); firs
     (("market",), "Pasar", PLACE),
     (("police",), "Polisi", PLACE),
     (("government", "public_service", "office_of"), "Kantor pemerintah", PLACE),
+    (("shopping_center", "shopping_mall", "mall"), "Mal", PLACE),
+    (("airport",), "Bandara", PLACE),
+    (("fire_station",), "Pemadam kebakaran", PLACE),
+    (("bus_station", "train_station", "terminal"), "Terminal/stasiun", PLACE),
+    (("port", "harbor", "ferry", "marina"), "Pelabuhan", PLACE),
+    (("post_office",), "Kantor pos", PLACE),
+    (("beauty_salon", "hair_salon", "barber", "salon", "beauty"), "Salon", PLACE),
+    (("spa", "massage"), "Spa/pijat", PLACE),
+    (("laundry", "dry_cleaning"), "Laundry", PLACE),
+    (("gym", "fitness"), "Pusat kebugaran", PLACE),
+    (("sports", "stadium", "sport"), "Tempat olahraga", PLACE),
+    (("park",), "Taman", PLACE),
+    (("museum",), "Museum", PLACE),
+    (("beach",), "Pantai", PLACE),
+    (("tourist", "attraction", "landmark", "historical"), "Tempat wisata", PLACE),
+    (("event", "venue", "wedding", "banquet"), "Gedung acara", PLACE),
+    (("printing", "photocopy", "print"), "Percetakan", PLACE),
+    (("travel", "tour"), "Agen perjalanan", PLACE),
+    (("insurance",), "Asuransi", PLACE),
+    (("real_estate", "property"), "Properti", PLACE),
+    (("public_utility", "utility", "public"), "Fasilitas umum", PLACE),
     (("store", "shop", "retail", "boutique", "outlet", "dealer"), "Toko", PLACE),
     (("office", "company", "agency", "service"), "Usaha / kantor", PLACE),
 ]
@@ -89,10 +111,28 @@ def kind(cat):
         # Whole words only ("bar" must not match "barber_shop"); rules with "_" match as a phrase.
         if any((w in c) if "_" in w else (w in parts) for w in words):
             if label == "Toko" and c:
-                rest = re.sub(r"_?(store|shop|retail)$", "", c).replace("_", " ").strip()
-                return ("Toko " + rest if rest and rest != "store" else "Toko"), group
+                # "clothing_store" -> "Toko pakaian"; an English word with no translation stays out.
+                rest = re.sub(r"_?(store|shop|retail)$", "", c).strip("_")
+                return ("Toko " + SHOP[rest] if rest in SHOP else "Toko"), group
             return label, group
-    return (c.replace("_", " ").capitalize() if c else "Tempat"), PLACE
+    # No Indonesian name for this category: a plain word, never the English category.
+    return "Tempat", PLACE
+
+
+SHOP = {
+    "clothing": "pakaian", "fashion": "pakaian", "shoe": "sepatu", "shoes": "sepatu", "bag": "tas",
+    "electronics": "elektronik", "mobile_phone": "HP", "phone": "HP", "computer": "komputer",
+    "furniture": "mebel", "hardware": "bangunan", "building_supply": "bangunan", "paint": "cat",
+    "book": "buku", "books": "buku", "stationery": "alat tulis", "jewelry": "perhiasan", "watch": "jam",
+    "cosmetics": "kosmetik", "cosmetic": "kosmetik", "gift": "suvenir", "souvenir": "suvenir",
+    "toy": "mainan", "sporting_goods": "olahraga", "pet": "hewan", "flower": "bunga", "florist": "bunga",
+    "optical": "optik", "eyewear": "optik", "baby": "perlengkapan bayi", "home_goods": "perabot",
+    "kitchen": "perabot dapur", "fabric": "kain", "textile": "kain", "tobacco": "rokok",
+    "liquor": "minuman", "beverage": "minuman", "fruit": "buah", "meat": "daging", "fish": "ikan",
+    "auto_parts": "suku cadang", "motorcycle_parts": "suku cadang", "tire": "ban", "bicycle": "sepeda",
+    "music": "alat musik", "video_game": "game", "photo": "foto", "printing": "percetakan",
+    "convenience": "kelontong", "general": "kelontong", "department": "serba ada", "discount": "serba ada",
+}
 
 
 def main():
