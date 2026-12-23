@@ -153,7 +153,8 @@ def main():
         cat = "categories.primary"
     print("release", rel, "category column:", cat, flush=True)
     q = f"""
-        SELECT names.primary, {cat}, addresses[1].locality, bbox.ymin, bbox.xmin
+        SELECT names.primary, {cat}, addresses[1].locality, bbox.ymin, bbox.xmin,
+               count(*) OVER (PARTITION BY round(bbox.ymin, 5), round(bbox.xmin, 5))
         FROM read_parquet('{src}', hive_partitioning=1)
         WHERE bbox.xmin BETWEEN 94.5 AND 141.5 AND bbox.ymin BETWEEN -11.5 AND 6.5
           AND names.primary IS NOT NULL
@@ -169,7 +170,7 @@ def main():
         rows = cur.fetchmany(200000)
         if not rows:
             break
-        for name, c, loc, lat, lon in rows:
+        for name, c, loc, lat, lon, stacked in rows:
             total += 1
             name = (name or "").replace("\t", " ").replace("\n", " ").strip()
             n = norm(name)
@@ -184,7 +185,10 @@ def main():
             seen.add(key)
             label, group = kind(c)
             loc = (loc or "").replace("\t", " ").strip()
-            k = (label + (" \u00b7 " + loc if loc else ""))[:70]
+            k = (label + (" \u00b7 " + loc if loc else ""))[:50]
+            # 10+ places on the very same metre: geocoded to a town or district centre, not the real door.
+            if stacked >= 10:
+                k += " \u00b7 titik perkiraan"
             full = norm(name + " " + loc) if loc else n
             line = f"{full}\t{name}\t{k}\t{group}\t{round(lat * 1e5)}\t{round(lon * 1e5)}\n".encode("utf-8")
             # Only the name's words pick buckets; the town is still matched inside the line.
